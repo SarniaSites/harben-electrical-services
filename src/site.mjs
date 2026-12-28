@@ -14,7 +14,7 @@ export const S = {
   hours: null,
   formEmail: process.env.FORM_EMAIL || 'hello@sarnia.site',   // draft enquiries go to the studio. FORM_EMAIL=name@example.com npm run build changes it
   transition: 'wipe',
-  fonts: ['assets/fonts/tilt-neon.woff2', 'assets/fonts/rethink-sans.woff2'],
+  fonts: ['assets/fonts/rethink-sans.woff2'],
 };
 const V = Date.now().toString(36);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

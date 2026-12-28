@@ -17,9 +17,9 @@ Plain HTML and Tailwind 3. Built files are committed, nothing loads from a CDN.
 | action | `#25b6bb` | the same teal, lightened | call and send buttons |
 | mist | `#e6e7e5` | the lettering grey, paled | second background |
 
-**Fonts:** Tilt Neon for headings (single round-ended strokes, like the logo) and Rethink Sans for text. Both self-hosted, licences in `assets/fonts/`.
+**Font:** Rethink Sans throughout, semi-bold for headings. Self-hosted, licence in `assets/fonts/`.
 
-**Motif:** the logo's letters are glass tube, a line that runs, turns a round bend and comes back beside itself. It cuts and outlines photo corners, wipes between pages, fills the buttons, marks lists, menus and links, runs over the kitchen photos, and writes 787788 on the home page. The bulb from the logo is on the thank-you and 404 pages.
+**Motif:** the logo's letters are glass tube, a line that runs, turns a round bend and comes back beside itself. It cuts and outlines photo corners, wipes between pages, marks lists, menus and links, runs over the kitchen photos, and writes 787788 on the home page. The bulb from the logo is on the thank-you and 404 pages.
 
 **Logo:** traced to SVG from the banner, same letters, layout and colours (`images/brand/`). Newer flyers use a different "H" logo in several colours. This site follows the tube logo on the banner and vans. Check which one they want.
 

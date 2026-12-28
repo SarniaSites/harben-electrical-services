@@ -12,7 +12,7 @@ export default {
         mist: '#e6e7e5',    // the lettering grey, paled: second background
         paper: '#ffffff',
       },
-      fontFamily: { display: ['"Tilt Neon"', 'system-ui', 'sans-serif'], sans: ['"Rethink Sans"', 'system-ui', 'sans-serif'] },
+      fontFamily: { display: ['"Rethink Sans"', 'system-ui', 'sans-serif'], sans: ['"Rethink Sans"', 'system-ui', 'sans-serif'] },
       maxWidth: { site: '80rem' },
     },
   },

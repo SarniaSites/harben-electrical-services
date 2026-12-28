@@ -56,19 +56,15 @@ $$('[data-form]').forEach((form) => {
 });
 $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
-/* the keypad: each button brings up one of our jobs, the bottom right pair dims it, Off turns the lights out */
-$$('[data-scenes]').forEach((root) => {
-  const stage = $('.stage', root), keys = $$('[data-scene]', root), say = $('[data-say]', root), up = $('[data-dim="up"]', root), down = $('[data-dim="down"]', root), levels = [0, .3, .55, .75]; let level = 0;
-  const load = (img) => { if (img?.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; } };
-  const dim = (v) => stage.style.setProperty('--dim', v), sync = () => { up.disabled = level === 0; down.disabled = level === levels.length - 1; };
-  const press = (k) => {
-    keys.forEach((o) => o.setAttribute('aria-pressed', String(o === k))); const n = k.dataset.scene;
-    if (n === 'off') { dim(.94); level = levels.length - 1; } else { const img = $(`[data-pic="${n}"]`, stage); load(img); const show = () => $$('img', stage).forEach((i) => i.classList.toggle('on', i === img)); img.complete ? show() : img.addEventListener('load', show, { once: true }); level = 0; dim(0); }
-    sync(); say.innerHTML = $(`template[data-for="${n}"]`, root).innerHTML;
-  };
-  const turn = (d) => { const off = keys.find((k) => k.dataset.scene === 'off'); if (off.getAttribute('aria-pressed') === 'true') { press(keys.find((k) => $(`[data-pic="${k.dataset.scene}"]`, stage)?.classList.contains('on'))); level = levels.length - 2; } else level = Math.min(levels.length - 1, Math.max(0, level + d)); dim(levels[level]); sync(); };
-  keys.forEach((k) => { k.addEventListener('click', () => press(k)); k.addEventListener('pointerenter', () => load($(`[data-pic="${k.dataset.scene}"]`, stage))); });
-  up.addEventListener('click', () => turn(-1)); down.addEventListener('click', () => turn(1)); sync();
+/* the job picker: each button brings up a job, its photo and the page it leads to. Arrows step through them */
+$$('[data-jobs]').forEach((root) => {
+  const stage = $('.stage', root), keys = $$('[data-job]', root), say = $('[data-say]', root); let at = 0;
+  const pic = (k) => $(`[data-pic="${k.dataset.job}"]`, stage), load = (img) => { if (img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; } };
+  const pick = (i) => { at = (i + keys.length) % keys.length; const n = at, k = keys[at], img = pic(k); load(img); load(pic(keys[(at + 1) % keys.length]));
+    keys.forEach((o) => o.setAttribute('aria-pressed', String(o === k))); say.innerHTML = $(`template[data-for="${k.dataset.job}"]`, root).innerHTML;
+    const show = () => { if (at === n) $$('img', stage).forEach((o) => o.classList.toggle('on', o === img)); }; img.complete && img.naturalWidth > 1 ? show() : img.addEventListener('load', show, { once: true }); };
+  keys.forEach((k, i) => { k.addEventListener('click', () => pick(i)); k.addEventListener('pointerenter', () => load(pic(k))); });
+  $$('[data-step]', root).forEach((b) => b.addEventListener('click', () => pick(at + Number(b.dataset.step))));
 });
 
 /* the four photo pages on the home page: the photo follows the name you're on */
