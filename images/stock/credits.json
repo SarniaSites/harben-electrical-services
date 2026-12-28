@@ -1,0 +1,32 @@
+{
+ "cable-trays": {
+  "alt": "Data and power cables in overhead trays, cool light",
+  "source": "https://unsplash.com/photos/al566xggq38",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "jersey-tower": {
+  "alt": "Clear shallows with a coastal tower",
+  "source": "https://unsplash.com/photos/yEy2SvbkZ-Q",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "breakers-blue-wires": {
+  "alt": "Row of breakers with blue wiring",
+  "source": "https://unsplash.com/photos/oj1zW_PNI4k",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "multimeter-cable": {
+  "alt": "Multimeter and cable reel on a concrete floor",
+  "source": "https://unsplash.com/photos/NLBJ2I0lNr4",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "living-shelves": {
+  "alt": "Living room with black framed windows",
+  "source": "https://unsplash.com/photos/TPzXRLb64XM",
+  "licence": "Unsplash",
+  "stock": true
+ }
+}
