@@ -11,8 +11,8 @@ const sheet = (rows) => `<table class="sheet"><tbody>${rows.map(([a, b]) => `<tr
 // ---- home --------------------------------------------------------------------------------------
 // the job picker: button, photo, what we did, and the page it leads to
 const jobs = [
-  { k: 'pool', key: 'Pool room', pic: 'pool-amber', alt: 'Indoor pool room lit amber along the ceiling recess and the pool edge', h: 'Pool room', p: 'Colour changing LED round the ceiling and the pool edge, all run from one Lutron keypad on the wall.', to: 'photos/living-rooms-and-pools', go: 'More rooms like this' },
   { k: 'kitchen', key: 'Kitchen', pic: 'kitchen-roof-lantern', alt: 'White kitchen with timber pendants, ceiling spots and lit wall recesses', h: 'Kitchen', p: 'Pendants over the island, spots in the roof lantern and LED strip in the recesses above the worktop.', to: 'photos/kitchens-and-bathrooms', go: 'More kitchens' },
+  { k: 'pool', key: 'Pool room', pic: 'pool-green', alt: 'The pool room with its lights changed to green', h: 'Pool room', p: 'Colour changing LED round the ceiling and the pool edge, all run from one Lutron keypad on the wall.', to: 'photos/living-rooms-and-pools', go: 'More rooms like this' },
   { k: 'lounge', key: 'Lounge', pic: 'lounge-blue', alt: 'Lounge with a blue glow around the ceiling and a large wall-mounted screen', h: 'Lounge', p: 'Colour changing strip hidden behind the ceiling edge, with warm wall lights that stay as they are.', to: 'lighting', go: 'How we do lighting' },
   { k: 'bathroom', key: 'Bathroom', pic: 'bathroom-walnut', alt: 'Bathroom with low lights by the bath and spots over a walnut basin unit', h: 'Bathroom', p: 'Spots over the basin, and small lights near the floor for when the main ones are too much.', to: 'photos/kitchens-and-bathrooms', go: 'More bathrooms' },
   { k: 'outside', key: 'Outside', pic: 'granite-garages', alt: 'Granite garages at dusk with lights set in the ground', h: 'Granite garages', p: 'LEDs sunk into the ground at the foot of each pillar, shining up the stone.', to: 'photos/halls-and-outside', go: 'More outdoor lighting' },
@@ -29,10 +29,10 @@ const jobStep = (c, h, p, pic, alt, last) => `<li>${strip}<div class="ph">${c.im
 const door = (c, slug, label, pic, alt, vt, on = '') => `<a class="door ${on}" href="${c.to(slug)}">${c.img(pic, alt, { sizes: '50vw', cls: 'fill', vt })}<span class="over block">${label}</span></a>`;
 
 const home = (c) => `
-<section class="hero on-dark"><div class="wrap txt"><h1 data-lines>${c.lines('Electricians', 'for Jersey homes', 'and businesses')}</h1>
-<div><p class="say">Wiring, lighting, fire alarms and data. We fit it, test it and give you the certificate.</p>
-<div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-act" href="tel:${c.S.tel}">${icon('phone')}Call the office</a><a class="btn btn-line" href="${c.to('contact')}#details">Ask for a quote</a></div></div></div>
-<div class="shot-wide">${c.img('work/porch-lit', 'Granite porch and oak front door in Jersey, lit at night by downlights we fitted', { sizes: '100vw', eager: true })}</div></section>
+<section class="hero on-dark"><picture><source media="(max-width: 899px) and (orientation: portrait)" srcset="${c.r}images/work/pool-hero-phone.webp">${c.img('work/pool-hero', 'Indoor pool room at night, lit by amber LED strip round the ceiling and the pool edge, one of our jobs', { sizes: '100vw', eager: true })}</picture>
+<div class="wrap txt"><h1 data-lines>${c.lines('Electricians', 'for Jersey homes', 'and businesses')}</h1>
+<p class="say">Wiring, lighting, fire alarms and data. We fit it, test it and give you the certificate.</p>
+<div class="mt-7 flex flex-wrap gap-3"><a class="btn btn-act" href="tel:${c.S.tel}">${icon('phone')}Call the office</a><a class="btn btn-light" href="${c.to('contact')}#details">Ask for a quote</a></div></div></section>
 
 <section class="on-mist pad"><div class="wrap"><div class="grid gap-4 md:grid-cols-[1.2fr_1fr] md:items-end mb-9 md:mb-12"><h2>Five departments, one office</h2><p class="lede soft">The electricians, the fire alarm engineers and the data team all work from the same place, so a big job only needs one firm.</p></div>
 <div class="tiles" data-stagger>
@@ -156,7 +156,7 @@ ${field('f-service', 'What’s it about?', `<select id="f-service" name="service
 
 const P = 'Harben Electrical';
 export const pages = [
-  { slug: '', nav: '', label: 'Home', title: 'Electricians in Jersey | Harben Electrical Services', desc: 'Jersey electricians in St Ouen for wiring, fuse boards, LED and Lutron lighting, fire alarms, Wi-Fi and conservatory windows. Call 01534 787788.', hero: 'work/porch-lit', body: home },
+  { slug: '', nav: '', label: 'Home', title: 'Electricians in Jersey | Harben Electrical Services', desc: 'Jersey electricians in St Ouen for wiring, fuse boards, LED and Lutron lighting, fire alarms, Wi-Fi and conservatory windows. Call 01534 787788.', hero: 'work/pool-hero', heroPhone: 'work/pool-hero-phone', body: home },
   { slug: 'lighting', nav: 'Lighting', label: 'Lighting', title: `LED and Lutron lighting in Jersey | ${P}`, desc: 'LED strip, spotlights, outdoor lights and Lutron or Rako control, wired, fitted and programmed in Jersey homes. Photos of real jobs. Call 01534 787788.', hero: 'work/oak-wardrobe', service: 'Lighting installation and control', body: lighting },
   { slug: 'electrical', nav: 'Electrical', label: 'Electrical', title: `Fuse boards, wiring and repairs in Jersey | ${P}`, desc: 'Wiring, fuse boards, testing, EV chargers, electric heating and repairs across Jersey from an NICEIC approved contractor. Call 01534 787788.', hero: 'work/board-room-lutron', service: 'Electrical installation, testing and repairs', body: electrical },
   { slug: 'fire-alarms', nav: 'Fire alarms', label: 'Fire alarms', title: `Fire alarm installation in Jersey | ${P}`, desc: 'Wired, wireless and hybrid fire alarms in Jersey, installed, commissioned and serviced by our own engineers. Call the office on 01534 787788.', hero: 'work/fire-panel-hero', service: 'Fire alarm installation and servicing', body: fire },

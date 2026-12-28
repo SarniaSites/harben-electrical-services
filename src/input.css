@@ -156,16 +156,22 @@ html[data-pt="wipe"]::view-transition-new(root) { animation: tube-wipe .75s cubi
 .menu.is-open { visibility: visible; clip-path: inset(0 0 0 0 round 0); transition: clip-path .55s var(--ease); }
 .menu nav a { display: block; font-size: 1.7rem; font-weight: 600; line-height: 1.1; padding: .66rem 0; letter-spacing: -.03em; } .menu nav a[aria-current] { color: #7fd6d8; }
 
-/* hero: words on plain charcoal, the photo underneath with nothing over it */
-.hero { display: flex; flex-direction: column; min-height: 100svh; }
-.hero .txt { padding-top: calc(var(--header-h) + clamp(1.75rem, 6svh, 4.25rem)); padding-bottom: clamp(1.75rem, 5svh, 3.25rem); display: grid; gap: 1.5rem; }
-.hero h1 { font-size: clamp(2.7rem, 1.5rem + 5vw, 5.5rem); line-height: 1; letter-spacing: -.045em; color: #f7f7f5; }
-.hero .say { font-size: clamp(1.08rem, 1rem + .3vw, 1.2rem); line-height: 1.5; color: #cfd1cf; max-width: 27rem; }
-.hero .shot-wide { position: relative; flex: 1 1 0; min-height: 300px; overflow: hidden; }
-.hero .shot-wide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; animation: lights-on 1.3s .15s var(--ease) both; }
+/* hero: their pool room fills the screen. The words sit on the dark stone wall, clear of the lights */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: #130e0d; }
+.hero > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; animation: lights-on 1.6s .1s var(--ease) both; }
 @keyframes lights-on { from { opacity: 0; } }
-@media (min-width: 960px) { .hero { min-height: max(660px, 100svh); } .hero .txt { grid-template-columns: 1fr minmax(320px, 27rem); gap: 4rem; align-items: end; } .hero .shot-wide { min-height: 340px; } }
-/* inner pages: the same idea, shorter */
+.hero .txt { position: relative; z-index: 2; padding-bottom: clamp(1.75rem, 5svh, 3rem); }
+.hero h1 { font-size: clamp(2.7rem, 1.35rem + 4.2vw, 4.75rem); line-height: .99; letter-spacing: -.045em; color: #fff; }
+.hero .say { font-size: clamp(1.1rem, 1rem + .4vw, 1.28rem); line-height: 1.45; color: #f1efec; max-width: 25rem; margin-top: 1.25rem; }
+.hero .btn { min-height: 56px; } .hero .btn-light { background: #fff; color: var(--ink); } .hero .btn-light::before { background: #d9dad7; }
+@media (min-width: 900px) { .hero { min-height: max(620px, 100svh); } .hero .txt { padding-bottom: 86px; } .hero .say { max-width: 24.5rem; } }
+@media (max-width: 899px) { .hero { min-height: max(700px, 100svh); } .hero > picture img { object-position: 50% 30%; } }
+@media (max-width: 389px) { .hero h1 { font-size: 2.5rem; } .hero .say { font-size: 1.02rem; } .hero .btn { flex: 1; padding-inline: .5rem; font-size: 1rem; } }
+/* the headline is sized to the gap between the ceiling light and the pool edge, and the photo is held to it */
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) { .hero h1 { font-size: 5.2vw; } .hero > picture img { object-position: 50% clamp(100svh - 75vw, 100svh - 258px - 44vw, 0px); } }
+@media (min-width: 1440px) and (min-aspect-ratio: 4/3) { .hero h1 { font-size: 75px; } .hero > picture img { object-position: 50% clamp(100svh - 75vw, 100svh - 481px - 28.6vw, 0px); } }
+@media (min-width: 900px) and (max-width: 1239px) { .hero .say { font-size: 1rem; max-width: 20.5rem; } }
+/* inner pages: the title on plain charcoal, the photo underneath */
 .top .txt { padding-top: calc(var(--header-h) + clamp(1.75rem, 5svh, 3.5rem)); padding-bottom: clamp(1.5rem, 4svh, 2.5rem); display: grid; gap: .9rem; }
 .top h1 { font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem); }
 .top .txt p { max-width: 27rem; font-size: 1.12rem; line-height: 1.5; color: #cfd1cf; }

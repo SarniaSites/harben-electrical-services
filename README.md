@@ -21,6 +21,8 @@ Plain HTML and Tailwind 3. Built files are committed, nothing loads from a CDN.
 
 **Motif:** the logo's letters are glass tube, a line that runs, turns a round bend and comes back beside itself. It cuts and outlines photo corners, wipes between pages, marks lists, menus and links, runs over the kitchen photos, and writes 787788 on the home page. The bulb from the logo is on the thank-you and 404 pages.
 
+**Hero photo:** their own pool room (`_fb-pack/images/img-038.jpg`). The room is darkened so the LED strip stands out, and a handrail behind the text is smoothed away. The untouched photo is on the living rooms and pools page.
+
 **Logo:** traced to SVG from the banner, same letters, layout and colours (`images/brand/`). Newer flyers use a different "H" logo in several colours. This site follows the tube logo on the banner and vans. Check which one they want.
 
 ## Editing
